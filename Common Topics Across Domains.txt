@@ -1,0 +1,27 @@
+---------Common Across Domains--------------
+Agile/Scrum
+Git
+Docker&K8s
+Linux
+Cloud
+Shell Scripting
+DSA
+SQL,NoSql
+CI/CD - Jenkins
+
+
+
+--------Data Engineering--------------------
+Apache Spark
+Hadoop
+Data Warehousing
+Databricks 
+snowflow
+Airflow
+Kafka
+
+
+---------Current Role-----------------------
+Android Development
+
+

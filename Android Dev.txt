@@ -1,0 +1,31 @@
+---------Android Dev---------------
+Unit 1 => 3 hrs
+Unit 2 => 10 hrs
+Unit 3 => 7 hrs
+Unit 4 => 13 hrs
+Unit 5 => 7 hrs
+Unit 6 => 5 hrs
+Unit 7 => 6 hrs
+Unit 8 => 2 hrs
+----------DSA-----------------------
+Two pointers
+Sliding Window
+Sorting
+Stack
+Queue
+Heaps
+Linked List
+Hash Table
+Recursion
+Tree
+Graph
+DP
+Bit Manipulation
+Greedy
+Trie
+Segment Tree
+String
+BackTracking
+Binary Search
+Math
+

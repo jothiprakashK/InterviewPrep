@@ -1,0 +1,26 @@
+Working in HMI Team (Android Vertical)
+Worked with various IPC Mechanisms such as AIDL, Broadcast and Messenger
+Worked with various API protocols as REST API, GraphQl and MQTT.
+Worked developing and maintain database application using Room DB
+- Experienced in Designed and maintained database applications using Room DB, ensuring data integrity and efficient data management.
+
+Worked on migrating application from monolithic architecture to microservices architecture
+Experienced in developing Applications which follows MVVM- Clean Architecture.
+
+
+
+- Responsible for developing and maintaining Android Apps and services following the MVVM (Model-View-ViewModel) and Clean Architecture principles, ensuring a robust and maintainable codebase.
+- Experienced in Developing ML-Powered Android applications using Tensorflow-lite enhancing customer safety and experience.
+- Experienced in enhancing app functionality and interaction by utilizing advanced IPC mechanisms (AIDL, Broadcast, Messenger) and integrating multiple API protocols (REST API, GraphQL, MQTT) for seamless data communication.
+- Contributed to migration of applications from a monolithic architecture to a microservices architecture, improving scalability and maintainability.
+
+The points are mostly correct, but I've made a few minor adjustments for clarity and consistency:
+
+---
+
+- Responsible for developing and maintaining Android apps and services following the MVVM (Model-View-ViewModel) and Clean Architecture principles, ensuring a robust and maintainable codebase.
+- Developed ML-powered Android applications using TensorFlow Lite, enhancing customer safety and experience.
+- Enhanced app functionality and interaction by utilizing advanced IPC mechanisms (AIDL, Broadcast, Messenger) and integrating multiple API protocols (REST API, GraphQL, MQTT) for seamless data communication.
+- Contributed to the migration of applications from a monolithic architecture to a microservices architecture, improving scalability and maintainability.
+
+---
