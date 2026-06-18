@@ -872,7 +872,8 @@
 
 ---
 
-# SECTION 10 — Connectivity & IPC (REST/GraphQL/MQTT; AIDL/Broadcast/Messenger; 12%/22%)
+
+#  SECTION 10 — Connectivity & IPC (REST/GraphQL/MQTT; AIDL/Broadcast/Messenger; 12%/22%)
 
 ### Protocol selection
 

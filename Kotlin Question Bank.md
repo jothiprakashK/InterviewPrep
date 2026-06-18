@@ -1,4 +1,4 @@
-# 01 — Kotlin Question Bank
+# 1 — Kotlin Question Bank
 
 ⭐ = very frequently asked · ➜ = follow-up chain · 💻 = expect to code it · (parentheses) = what they're fishing for
 
@@ -260,3 +260,98 @@
 16. Catching `Exception` inside a cancelled coroutine loop — why it never stops ⭐.
 17. `String.plus` in a 10k loop vs `buildString` — what's the complexity difference (O(n²) vs O(n)).
 18. `when` on a sealed type after adding a new subtype — what breaks at compile time (expression vs statement difference).
+
+# 2.  Kotlin Mastery and Idiomatic Code
+
+| ID | Priority | Mode | Question / Drill | Strong answer should cover |
+| --- | --- | --- | --- | --- |
+| KOT-001 | H | TALK | Explain `val` vs `var` and when mutation is acceptable. | Prefer immutable public state; mutation inside localized algorithms, builders, caches, or synchronized sections. |
+| KOT-002 | H | CODE | Model loading, success, empty, and error UI states. | `sealed interface`, `data object`, `data class`, exhaustive `when`, no invalid state combinations. |
+| KOT-003 | H | TALK | Why are sealed classes useful for state management? | Finite hierarchy, compile-time exhaustiveness, safer public APIs, clear UI state transitions. |
+| KOT-004 | H | CODE | Write a generic `Result` or `Resource` wrapper. | Success/error/loading, error metadata, no throwing for expected domain failures. |
+| KOT-005 | H | TALK | Explain nullable and non-nullable types. | Kotlin type system, `?`, safe call, Elvis, smart casts, avoiding `!!`, platform types from Java. |
+| KOT-006 | H | CODE | Convert nullable API DTOs into non-null domain models. | Validation, defaults, `mapNotNull`, `requireNotNull` only when invalid data should fail. |
+| KOT-007 | H | TALK | When is `!!` acceptable? | Rarely; only when invariant is externally guaranteed and failure should crash loudly; prefer explicit checks. |
+| KOT-008 | H | TALK | Explain `data class` generated methods and caveats. | `equals`, `hashCode`, `toString`, `copy`, destructuring; shallow copy; mutable properties risk. |
+| KOT-009 | H | CODE | Update one item in an immutable list. | `map`, copy modified item, preserve identity/keys, mention cost O(n). |
+| KOT-010 | M | TALK | `List` vs `MutableList`; `Map` vs `MutableMap`. | Read-only interface vs actual immutability, defensive copying, concurrent mutation risks. |
+| KOT-011 | H | TALK | Explain `object`, `companion object`, and singleton caveats. | Initialization, global state risk, testability, DI alternative. |
+| KOT-012 | M | TALK | `const val` vs `val`. | Compile-time constants, top-level/object only, primitives/String, annotation use. |
+| KOT-013 | M | TALK | `lateinit` vs `lazy`. | Mutable non-null property initialized later vs lazy initialization; lifecycle/test pitfalls. |
+| KOT-014 | H | TALK | When do you use `let`, `run`, `with`, `apply`, `also`? | Receiver vs argument, return value, readability; avoid nesting scope functions. |
+| KOT-015 | M | CODE | Refactor nested null checks using safe calls and `let`. | Keep readability, avoid `it` ambiguity, use early returns. |
+| KOT-016 | H | TALK | `==` vs `===`. | Structural equality vs referential identity. |
+| KOT-017 | M | TALK | Explain `open`, `final`, `abstract`, and interface defaults. | Kotlin classes final by default, extension points intentional. |
+| KOT-018 | M | TALK | Abstract class vs interface in Kotlin. | State/constructors vs contracts, multiple interface implementation, default methods. |
+| KOT-019 | H | CODE | Write an extension function and discuss tradeoffs. | Static dispatch, nullable receivers, discoverability, avoid abusing for hidden dependencies. |
+| KOT-020 | M | TALK | Inline functions and why Kotlin uses them. | Lambda allocation, non-local returns, reified generics, code size tradeoff. |
+| KOT-021 | M | TALK | `reified` type parameters. | Only with inline, runtime type checks, generic serializers/factories. |
+| KOT-022 | M | TALK | `noinline` and `crossinline`. | Control lambda inlining and non-local returns. |
+| KOT-023 | M | TALK | Variance: `in`, `out`, and star projections. | Producer extends consumer super, API design, collections. |
+| KOT-024 | M | TALK | Explain type aliases and when not to use them. | Readability vs hiding semantics; no new type safety. |
+| KOT-025 | H | CODE | Group, sort, and transform a list idiomatically. | `filter`, `groupBy`, `mapValues`, `sortedBy`; complexity and intermediate allocations. |
+| KOT-026 | H | TALK | `Sequence` vs collection operations. | Lazy operations, avoids intermediates, overhead for small lists, terminal operations. |
+| KOT-027 | H | CODE | Implement `distinctBy` manually. | HashSet, stable order, O(n), generic selector. |
+| KOT-028 | H | CODE | Implement `associateBy` behavior manually. | Duplicate key overwrite semantics, LinkedHashMap order. |
+| KOT-029 | M | TALK | `require`, `check`, and `error`. | Argument validation vs state validation, exception semantics. |
+| KOT-030 | H | CODE | Parse and validate API input into a sealed domain result. | Null handling, range checks, mapping, clear error types. |
+| KOT-031 | H | TALK | Exception handling philosophy in Kotlin Android code. | Expected failures as values, unexpected failures as exceptions, structured coroutine error handling. |
+| KOT-032 | M | TALK | Java interoperability pitfalls. | Platform types, SAM, annotations, checked exceptions absent, Java nullability. |
+| KOT-033 | M | TALK | `@JvmStatic`, `@JvmField`, `@JvmOverloads`. | Java-facing APIs, generated methods/fields/overloads. |
+| KOT-034 | M | CODE | Write a small DSL or builder. | Receiver lambdas, validation, readability, avoid magic. |
+| KOT-035 | H | CODE | Implement an LRU cache in Kotlin. | `LinkedHashMap(accessOrder=true)`, `removeEldestEntry`, capacity, O(1), thread safety. |
+| KOT-036 | H | CODE | Make a cache thread-safe. | `synchronized`, `Mutex`, copy-on-write, immutable exposure, race condition examples. |
+| KOT-037 | H | CODE | Implement a rate limiter. | Token bucket or sliding window, monotonic time, concurrency, memory cleanup. |
+| KOT-038 | M | CODE | Implement debounce logic without Android APIs. | Timer/coroutine Job cancellation, last value wins, tests with virtual time. |
+| KOT-039 | M | TALK | What are Kotlin value classes and where can they help? | Type-safe wrappers, allocation caveats, API clarity. |
+| KOT-040 | M | TALK | Explain Kotlin memory model concerns for shared mutable state. | Race conditions, atomicity, synchronization, volatile/atomic types, coroutines are not magic. |
+
+# 3. Coroutines, Flow, and Concurrency
+
+| ID | Priority | Mode | Question / Drill | Strong answer should cover |
+| --- | --- | --- | --- | --- |
+| COR-001 | H | TALK | What is a coroutine? | Lightweight concurrency, suspending without blocking, structured lifecycle. |
+| COR-002 | H | TALK | Suspending vs blocking. | Suspension releases thread; blocking occupies thread; why main-safety matters. |
+| COR-003 | H | TALK | `launch` vs `async`. | Fire-and-forget Job vs Deferred result; exception timing; await required. |
+| COR-004 | H | TALK | `withContext` vs `async`. | Switch context for sequential work vs concurrent child task. |
+| COR-005 | H | TALK | Dispatchers: Main, IO, Default, Unconfined. | UI, blocking IO, CPU, avoid Unconfined in app code. |
+| COR-006 | H | TALK | What does main-safe repository code mean? | Caller can invoke from main; repository shifts blocking work using injected dispatcher. |
+| COR-007 | H | CODE | Write a ViewModel method that loads data with `viewModelScope`. | State updates, try/catch, cancellation awareness, injected repository. |
+| COR-008 | H | TALK | What happens to `viewModelScope` when ViewModel is cleared? | Scope cancellation and child coroutine cancellation. |
+| COR-009 | H | TALK | `lifecycleScope` vs `viewModelScope`. | UI lifecycle vs screen state holder lifecycle; avoid long work tied to destroyed view. |
+| COR-010 | H | TALK | Why avoid `GlobalScope`? | Unstructured lifetime, leaks, hard cancellation/testing. |
+| COR-011 | H | TALK | Structured concurrency. | Parent-child jobs, cancellation propagation, bounded lifetimes, failure semantics. |
+| COR-012 | H | TALK | `coroutineScope` vs `supervisorScope`. | Fail-fast sibling cancellation vs independent child failures. |
+| COR-013 | H | CODE | Run two network calls in parallel and combine results. | `coroutineScope`, `async`, `await`, error/cancellation handling. |
+| COR-014 | M | CODE | Run three tasks where one failure should not cancel others. | `supervisorScope`, collect partial results, explicit error model. |
+| COR-015 | H | TALK | Cancellation in coroutines. | Cooperative, cancellation points, `isActive`, `ensureActive`, avoid swallowing `CancellationException`. |
+| COR-016 | H | TALK | Coroutine exception handling. | Builder differences, parent propagation, `CoroutineExceptionHandler` limits. |
+| COR-017 | M | TALK | `runBlocking`: when is it okay? | Tests/main entry only; avoid in Android UI and repository code. |
+| COR-018 | M | TALK | `suspendCoroutine` vs `suspendCancellableCoroutine`. | Callback bridge, cancellation cleanup. |
+| COR-019 | H | TALK | Cold Flow vs hot Flow. | Cold producer per collector vs shared state/event streams. |
+| COR-020 | H | TALK | `StateFlow` vs `SharedFlow` vs `Channel`. | State with current value, broadcast events, point-to-point/event queue; replay/buffer. |
+| COR-021 | H | TALK | `StateFlow` vs LiveData. | Lifecycle awareness differences, Kotlin multiplatform/coroutines, initial value, operators, UI collection. |
+| COR-022 | H | CODE | Expose UI state from a ViewModel using `MutableStateFlow`. | Private mutable, public immutable `StateFlow`, update atomically. |
+| COR-023 | H | CODE | Implement instant search using Flow. | `debounce`, `distinctUntilChanged`, `flatMapLatest`, loading/error states, cancellation. |
+| COR-024 | H | CODE | Retry a network Flow with exponential backoff. | `retryWhen`, delay, max attempts, HTTP retry policy. |
+| COR-025 | H | TALK | `flowOn` and dispatcher boundaries. | Upstream context shift, downstream unaffected. |
+| COR-026 | H | TALK | `catch` placement in Flow. | Catches upstream exceptions only; cancellation exceptions; emit error state. |
+| COR-027 | M | TALK | `collect`, `collectLatest`, `first`, `single`, `toList`. | Terminal operators and cancellation behavior. |
+| COR-028 | M | TALK | `map`, `filter`, `combine`, `zip`, `flatMapConcat`, `flatMapLatest`, `flatMapMerge`. | Operator semantics and interview examples. |
+| COR-029 | H | CODE | Convert callback API to Flow. | `callbackFlow`, `awaitClose`, backpressure/buffer, unregister callback. |
+| COR-030 | H | TALK | How do you collect Flow safely in Fragment/Activity? | `repeatOnLifecycle`, lifecycle state, avoid collecting in plain `launch` forever. |
+| COR-031 | H | TALK | How do you collect Flow in Compose? | `collectAsStateWithLifecycle`, state hoisting, stable state. |
+| COR-032 | H | DEBUG | A Flow keeps firing network calls on rotation. Diagnose. | Cold flow recreated, collection lifecycle, caching in ViewModel, `stateIn`/`shareIn`. |
+| COR-033 | H | DEBUG | A screen leaks after navigation. What coroutine mistakes could cause it? | Global scope, collecting with wrong lifecycle owner, callbackFlow not closing, holding View. |
+| COR-034 | H | DEBUG | UI freezes while using coroutines. Diagnose. | Blocking on Main, CPU on Main, wrong dispatcher, lock contention. |
+| COR-035 | M | TALK | Mutex vs synchronized. | Coroutine-friendly suspension vs JVM monitor blocking; scope and fairness caveats. |
+| COR-036 | M | TALK | Atomic variables vs Mutex. | Simple atomic state vs compound invariants. |
+| COR-037 | H | CODE | Implement a thread-safe in-memory recent-search cache. | Map/list invariant, capacity, synchronization, immutable return. |
+| COR-038 | M | TALK | Backpressure in Flow-like pipelines. | Buffering, conflation, dropping, latest-wins semantics. |
+| COR-039 | M | TALK | `stateIn` vs `shareIn`. | Convert cold to hot; initial state, replay, started policy. |
+| COR-040 | M | TALK | `SharingStarted.WhileSubscribed` tradeoffs. | Resource saving, stop timeout, data freshness. |
+| COR-041 | H | CODE | Write a repository that emits cached data, refreshes network, and updates cache. | Local-first Flow, refresh side effect, error handling, single source of truth. |
+| COR-042 | H | TALK | How do Room and Flow work together conceptually? | DAO returns observable query; database as SSOT; UI updates from DB changes. |
+| COR-043 | M | TALK | How do you test coroutine code? | `runTest`, test dispatcher, injected dispatcher, Turbine or manual collection, virtual time. |
+| COR-044 | M | DEBUG | A coroutine test hangs. Diagnose. | Uncompleted jobs, real dispatcher, infinite Flow, missing cancellation. |
+| COR-045 | L | TALK | What changed with newer Kotlin/coroutine versions that matters conceptually? | Structured concurrency remains core; use latest lifecycle APIs; avoid deprecated patterns. |
